@@ -254,7 +254,7 @@ async function initScenes() {
   try {
     const manifest = await getSceneManifest();
     sceneRegistry = manifest.scenes.filter((entry) =>
-      entry && typeof entry.id === "string" && entry.modes &&
+      entry && entry.id === "scene_000072_00_0" && entry.modes &&
       requestedModes.every((mode) => entry.modes[mode] && entry.modes[mode].url)
     );
   } catch (cause) {
@@ -263,10 +263,13 @@ async function initScenes() {
   }
   const select = $("sceneSelect");
   select.replaceChildren();
-  const placeholderOption = document.createElement("option");
-  placeholderOption.value = "placeholder";
-  placeholderOption.textContent = "Illustrative example (synthetic)";
-  select.appendChild(placeholderOption);
+  // Keep the synthetic example only as a fallback if the research scene cannot load.
+  if (!sceneRegistry.length) {
+    const placeholderOption = document.createElement("option");
+    placeholderOption.value = "placeholder";
+    placeholderOption.textContent = "Illustrative example (synthetic)";
+    select.appendChild(placeholderOption);
+  }
   sceneRegistry.forEach((entry) => {
     const option = document.createElement("option");
     option.value = entry.id;
