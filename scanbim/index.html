@@ -39,12 +39,12 @@
           <section class="control-section mode-section">
             <div class="section-head"><span class="section-number">02</span><h2>Visualization mode</h2></div>
             <div class="mode-list" role="group" aria-label="Visualization mode">
-              <button type="button" class="mode-button active" data-mode="original" aria-pressed="true"><span class="mode-symbol original-symbol"></span><span class="mode-copy"><strong>Original</strong><small>RGB appearance</small></span><kbd>1</kbd></button>
+              <button type="button" class="mode-button" data-mode="original" aria-pressed="false"><span class="mode-symbol original-symbol"></span><span class="mode-copy"><strong>Original</strong><small>RGB appearance</small></span><kbd>1</kbd></button>
               <button type="button" class="mode-button" data-mode="methodA" aria-pressed="false"><span class="mode-symbol a-symbol">A</span><span class="mode-copy"><strong>Method A</strong><small>Global material prompting</small></span><kbd>2</kbd></button>
               <button type="button" class="mode-button" data-mode="methodB" aria-pressed="false"><span class="mode-symbol b-symbol">B</span><span class="mode-copy"><strong>Method B</strong><small>Object-conditioned prompting</small></span><kbd>3</kbd></button>
-              <button type="button" class="mode-button" data-mode="hybrid" aria-pressed="false"><span class="mode-symbol hybrid-symbol">H</span><span class="mode-copy"><strong>Hybrid</strong><small>Global coverage + refinement</small></span><kbd>4</kbd></button>
+              <button type="button" class="mode-button active" data-mode="hybrid" aria-pressed="true"><span class="mode-symbol hybrid-symbol">H</span><span class="mode-copy"><strong>Hybrid</strong><small>Global coverage + refinement</small></span><kbd>4</kbd></button>
             </div>
-            <p id="modeExplanation" class="mode-explanation">The point cloud rendered using its original RGB colors.</p>
+            <p id="modeExplanation" class="mode-explanation">Method B labels refine annotated regions; Method A labels cover the remaining scene.</p>
           </section>
 
           <section class="control-section">

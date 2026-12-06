@@ -21,7 +21,7 @@ const UP_AXES = {
   "-X": new THREE.Vector3(-1, 0, 0)
 };
 
-let renderer, camera, controls, grid, cloud, currentScene, currentMode = "original";
+let renderer, camera, controls, grid, cloud, currentScene, currentMode = "hybrid";
 let sceneRegistry = [];
 let loadToken = 0;
 const scene3d = new THREE.Scene();
